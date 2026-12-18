@@ -1,0 +1,159 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [SemVer](https://semver.org/lang/es/).
+
+## [Sin publicar]
+
+### Añadido
+- Organización del repositorio para colaboradores: `CONTRIBUTING.md`, índice `docs/README.md`, plantillas de issues, `CODEOWNERS`, Dependabot, `.editorconfig`, `.nvmrc` y `.env.example`.
+- Fase 0: investigación, estrategia, marca, sistema de diseño y guía maestra (`docs/`).
+- Sitio en Astro con 18 páginas:
+  - Inicio, Taekwondo, Hapkido, Defensa personal, Estructura Vital.
+  - El club, Maestros (índice y 4 fichas).
+  - Clase de prueba, Sede, Preguntas frecuentes, Horarios y precios.
+  - Tratamiento de datos, Privacidad, 404.
+- Estética *liquid glass* metálica con la paleta del logo y fotos reales del club, con autorización de los acudientes.
+- Calidad automatizada: Playwright, axe (WCAG 2.2 AA) y Lighthouse CI en GitHub Actions.
+- Flujo de ramas `dev` → `qa` → `main` y despliegue en Vercel.
+- Inicio v2: cifras verificables, banda cinética, programas tipo revista, camino del cinturón, rituales y ciencia honesta.
+- Portada dividida, sin texto sobre las caras.
+- Lanzamiento preparado:
+  - redirecciones 301 desde las 10 URLs de innaedo.com;
+  - cabeceras de seguridad;
+  - `docs/engineering/LAUNCH.md`.
+- DO JANG:
+  - revista con política editorial, RSS y JSON-LD `Article`;
+  - 3 piezas en borrador.
+- Plan estratégico `docs/engineering/RESEARCH_TO_WEB_PLAN.md`.
+- Vista previa al compartir: cada página usa una foto real del club (1200×630) con su texto alternativo.
+- Transición "corte" diagonal entre páginas, solo CSS. No hay movimiento con `prefers-reduced-motion`.
+- `llms.txt` generado desde los datos del club.
+- Medición sin cookies (Vercel Web Analytics y Speed Insights) lista. Se activa con variables de entorno.
+- Ronda de diseño (DESIGN_SYSTEM §14):
+  - sello coreano de tinta que ya no parece botón;
+  - "Clase de prueba" visible en el encabezado del celular;
+  - "Pregúntanos por WhatsApp" en lugar de "Por confirmar";
+  - cinturón negro con el grado en las fichas de maestros;
+  - sección del nombre equilibrada en escritorio.
+- Preparación de lanzamiento (paso 12):
+  - todos los enlaces sueltos miden al menos 44 px de alto (WCAG 2.5.8 con margen);
+  - ninguna página se desborda a 360 px, con una prueba que lo vigila;
+  - el menú del celular trae Maestros, Cómo llegar y Preguntas frecuentes;
+  - la foto de encabezado de las páginas internas pesa menos en el celular;
+  - kit de pruebas con usuarios (`docs/research/PRUEBAS_CON_USUARIOS.md`);
+  - evaluación MASTER §28 con evidencia: 73/100 (`docs/engineering/EVALUACION_LANZAMIENTO.md`).
+
+- Tercera ronda de diseño (DESIGN_SYSTEM §15):
+  - header de vidrio de tinta con filo de metal, con el logo en placa de papel;
+  - pies de foto en placa con corte diagonal;
+  - katana del logo que se desenvaina en 3D con el scroll;
+  - 인내도 a pincel sobre un sol rojo;
+  - la web se descubre con el scroll (solo CSS);
+  - barra de progreso de lectura.
+- Formulario propio de clase de prueba en `/clase-de-prueba/#formulario`, alternativa a WhatsApp:
+  - pide solo nombre, teléfono, edad, programa y horario;
+  - casilla de autorización no premarcada, y el correo al club guarda la prueba (fecha y versión de la política);
+  - errores con resumen enfocado y cada campo explicado; confirmación con los pasos que siguen;
+  - si el envío falla, ofrece WhatsApp con el mensaje ya escrito y conserva lo escrito;
+  - funciona sin JavaScript (páginas `recibido` y `no-enviado`);
+  - anti-spam sin terceros ni cookies: campo trampa, tiempo mínimo y límite por IP;
+  - función de Vercel `api/clase-de-prueba.ts` que envía por Resend; se configura en LAUNCH.md §6.
+- Política de seguridad de contenido (CSP) con hashes de Astro, y una prueba que confirma 0 violaciones en todas las páginas.
+- Glosario del dojang (`/glosario/`): 26 términos en coreano con romanización, traducción y definición; JSON-LD `DefinedTermSet`. Pendiente la revisión de un maestro.
+- DO JANG: borrador "Taekwondo o hapkido: diferencias y cuál elegir".
+- Regresión visual con Playwright: 6 páginas, el pie y el menú abierto, en celular y escritorio.
+- Regla de medios automática: video con subtítulos en español y controles, nada que suene solo, audio con transcripción e iframes con título.
+- Protocolo de visibilidad en IA: 20 preguntas reproducibles (`docs/seo/PROTOCOLO_VISIBILIDAD_IA.md`).
+- Evaluación del 2026-12-03: 75,5/100 (MASTER §28) y 78 % de lo evaluable con la rúbrica del paquete Fase 0.
+- 19 fuentes nuevas del paquete Fase 0 en `docs/research/SOURCES.md`.
+
+- Fase 1 de "The Art of Perseverance" (solo documentos y láminas; la web no cambia):
+  - investigación de la herencia marcial coreana con certeza histórica (documentado, discutido, mito) y 36 fuentes (`docs/research/KOREAN_MARTIAL_HERITAGE.md`);
+  - tres direcciones de arte, Hanji, Meok y Gil (recomendada), con matriz de decisión y contrastes medidos (`docs/design/KOREAN_MARTIAL_ART_DIRECTION.md`);
+  - sistema de movimiento de tinta (`LIVING_INK_MOTION_SYSTEM.md`), biblioteca de recursos con reglas de licencia (`EDITORIAL_VISUAL_ASSETS.md`) y guion y storyboard de `/historia/` (`IMMERSIVE_HISTORY_EXPERIENCE.md`);
+  - láminas para elegir dirección (`docs/design/laminas/arte-de-la-perseverancia.html`).
+- Fase 2 de "The Art of Perseverance": prototipo privado de `/historia/` con la dirección C, Gil 길. Solo existe en desarrollo, en las vistas previas de Vercel y con `PROTOTIPOS=1`. Un build de producción no la genera. Lleva `noindex` y no aparece en el menú ni en el sitemap:
+  - seis capítulos numerados con los trigramas Taegeuk; los dos primeros sobre papel hanji y los otros cuatro sobre tinta meok, separados por un borde de pincel;
+  - una línea roja que se dibuja con la lectura (CSS, sin JS) y termina girando para subrayar "Reserva tu clase de prueba";
+  - mapa de la península dibujado con datos de Natural Earth (dominio público). Funciona sin JS: cada punto lleva a su ficha;
+  - 26 fuentes numeradas en orden de aparición, recuadros "En discusión" y marcas rojas visibles para todo lo que el club debe confirmar.
+- Fase 3 de `/historia/`: validación y camino a producción.
+  - Puerta de publicación: la página sale a producción solo con la aprobación del club y la firma de un maestro. Si queda algo pendiente que bloquea, el build falla con la lista.
+  - Al publicarse entra sola al sitemap, al menú, a `llms.txt` y al JSON-LD (`reviewedBy`).
+  - Las marcas rojas de la página y la lista del club salen de la misma función (`pendientes()`).
+  - Índice fijo con el capítulo actual (`<details>`, funciona sin JS) y esquema de obras de archivo con ficha tipográfica mientras no haya licencia.
+  - Guía de revisión para el club (`docs/design/HISTORIA_REVISION_CLUB.md`) y prueba con 5 personas (PRUEBAS_CON_USUARIOS §5c).
+- Fase 4 de `/historia/`: lista para producción y en espera de la aprobación del club.
+  - Enlaces desde El club, Taekwondo, Hapkido y el pie de página. Solo aparecen cuando la página se publica.
+  - Lighthouse CI también mide `/historia/` en revisión (`lighthouserc.historia.json`, sin SEO por el `noindex`). Una prueba exige pasarla a `lighthouserc.json` al publicar.
+  - Prueba: mientras está en revisión, ninguna página enlaza a ella.
+- Fase 5: formulario único con las 31 decisiones que el club debe tomar (historia, marca, clases, sede, maestros y legal) y el procedimiento para pasarlas al código con su fuente (`docs/engineering/DECISIONES_CLUB.md`).
+- Fase 6: preparada para lector de pantalla.
+  - Prueba automática en cada página (`tests/lector.spec.ts`): un solo `h1` y un solo `main`, títulos sin saltos de nivel ni vacíos, cada enlace y botón con nombre, ningún nombre genérico, el mismo nombre siempre lleva al mismo destino y cada `nav` con nombre propio.
+  - Guion para la prueba con una persona en TalkBack y VoiceOver (`docs/research/PRUEBA_LECTOR_PANTALLA.md`).
+- Fase 7: lo mejor de las webs de startups (`docs/research/BENCHMARK_STARTUPS.md`).
+  - Portada: lista "¿Qué buscas?" bajo el botón de la clase de prueba, con las cuatro intenciones de los programas (hijo o hija, empezar o volver, competir, defenderse). Reemplaza el botón "Ver programas".
+  - Navegación instantánea con Speculation Rules por cabecera HTTP, sin JavaScript: Chrome descarga la página siguiente al acercarse al enlace y la deja lista al tocarlo. Nunca precarga el formulario, sus resultados ni la medición. Prueba en `tests/especulacion.spec.ts`.
+- Fase 8: prueba de árbol a distancia y sin moderador (`/prueba-de-uso/`, PRUEBAS_CON_USUARIOS §3b).
+  - Solo en vistas previas y con `PROTOTIPOS=1`: nunca en la web pública ni en el sitemap.
+  - La persona hace las 7 tareas del protocolo en su celular, sobre el menú real escrito como lista, y envía el resultado anónimo al club por WhatsApp. No hay servidor ni cookies.
+  - El menú sale de una sola fuente (`src/data/navegacion.ts`) para el encabezado y la prueba.
+  - `scripts/resultados-arbol.ts` suma los resultados pegados del chat y da la tabla para `RESULTADOS_PRUEBAS.md`.
+  - Pruebas en `tests/arbol.spec.ts`: lógica, flujo completo y que no exista en producción.
+- Fase 9: rendimiento. El LCP de laboratorio cumple el presupuesto de 2,0 s en todas las páginas medidas.
+  - Fuentes recortadas a lo que se usa (`scripts/fuentes/generar.py`): 106 KB en 4 archivos, antes 141 KB.
+  - La cursiva serif ahora es la real. Antes el navegador inclinaba la redonda.
+  - `/taekwondo/` pasa de 2,11 s a 1,96 s y `/clase-de-prueba/` de 2,11 s a 1,95 s.
+  - Lighthouse CI falla si la mediana de LCP pasa de 2,0 s (antes solo avisaba en 2,5 s) y mide 7 páginas, antes 5.
+  - Prueba nueva `tests/fuentes.spec.ts`: falla si una página usa un carácter o un peso fuera del recorte.
+  - Los paquetes de Fontsource pasan a `devDependencies`: son el origen del recorte, el sitio ya no los sirve.
+  - El logo del encabezado se descarga con prioridad baja (`fetchpriority="low"`). Con prioridad alta, Chrome a veces lo ponía en la ruta crítica y el LCP de `/taekwondo/` saltaba entre 1,96 y 2,04 s; ahora las 5 mediciones quedan a menos de 10 ms entre sí.
+- Fase 10: diseño para celular. Revisión de todas las páginas en 7 tamaños (320 a 430 px de ancho y celular horizontal), con el menú abierto y cerrado.
+  - Títulos grandes: "PERSEVERANCIA" se partía en dos renglones ("PERSEVERANCI / A") en celulares de 320 a 390 px. El tamaño del título ahora se ajusta al ancho de la pantalla (`--step-5-titular`); desde unos 440 px es el mismo de antes.
+  - Horarios y precios: en celular la tabla escondía Días y Hora detrás de un scroll lateral. Ahora cada grupo es una ficha con sus datos uno debajo del otro. La tabla conserva su semántica para lectores de pantalla.
+  - Preguntas frecuentes: al abrir una pregunta larga, el "+" que gira empujaba la página hasta 12 px hacia un lado y se podía arrastrar a lo ancho. Corregido.
+  - "Pregúntanos por WhatsApp" salía pegado ("Pregúntanospor") en 6 páginas y no podía partirse en dos renglones.
+  - Pie de página en dos columnas en celular (antes medía casi dos pantallas). El NIT ya no se parte.
+  - Portada: el mosaico de Comunidad muestra la leyenda debajo de cada foto en vez de encima de la cara; "¿Primera vez?" se apila en pantallas angostas.
+  - Botones largos pueden ocupar dos renglones en pantallas angostas en vez de salirse. La flecha de los enlaces ya no queda sola en el renglón siguiente.
+  - El "·" de "Reconocimiento deportivo · Taekwondo" ya no abre un renglón.
+  - Migas de pan, teléfono y dirección de la clase de prueba con área táctil de 44 px. Las notas al pie de la historia no bajan de 12 px. El mapa de Corea agranda sus nombres en pantallas de 360 px o menos.
+  - Prueba nueva `tests/movil.spec.ts`: en todas las páginas, a 320, 360, 390 y 412 px, con las preguntas abiertas y con el menú abierto, falla si la página se desborda a lo ancho, si una palabra se parte a la mitad, si un objetivo táctil mide menos de 24 px (salvo enlaces dentro de una frase) o si un campo de texto tiene letra de menos de 16 px (iOS haría zoom).
+- Fase 11: lista para compartir el enlace público (https://in-nae-do.vercel.app).
+  - Tarjetas al compartir: WhatsApp y Facebook buscaban la foto y la página en innaedo.com, que sigue siendo el WordPress viejo, así que el enlace salía sin imagen. En el despliegue de producción, `og:image` y `og:url` usan el dominio que de verdad sirve el sitio (`src/lib/origen.ts`). El canonical y los datos estructurados siguen en innaedo.com. Cuando innaedo.com apunte a Vercel, todo coincide sin tocar código.
+  - Formulario de clase de prueba: en Vercel solo aparece si el envío de correo está configurado (`RESEND_API_KEY` y `CONSULTAS_DESDE`). Mientras tanto, la sección ofrece llamar o escribir al correo del club, en vez de un formulario que no podía enviar (`src/lib/formulario.ts`). En local y en las pruebas el formulario sigue visible.
+  - `*.vercel.app` responde con `X-Robots-Tag: noindex`: el enlace se puede compartir sin que Google indexe una copia del sitio.
+  - Prueba nueva `tests/despliegue.spec.ts` para las dos reglas.
+
+### Cambiado
+- Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.
+- Encabezado "Papel y sello" (DESIGN_SYSTEM §16). Reemplaza la cápsula oscura:
+  - barra de papel del dobok a lo ancho, con el logo sobre su papel natural (sin placa);
+  - menús *Entrenar* y *El club* con la API Popover nativa (sin JavaScript): programas numerados 01–04 con su nombre en coreano, una descripción por opción y cifras verificadas del club;
+  - botón de clase de prueba con el corte diagonal de la marca;
+  - menú móvil a pantalla completa en papel;
+  - el encabezado baja de 6 rem a 4,75 rem.
+- Prueba nueva: los menús de escritorio abren, pasan axe abiertos y cierran con Esc.
+- Movimiento en la portada (DESIGN_SYSTEM §17):
+  - "saludo" de entrada: la línea roja corta el papel y se abre hacia la portada (0,9 s, una vez por sesión);
+  - título que sube por líneas;
+  - escena fijada al estilo Apple: la foto del grupo crece hasta pantalla completa con el scroll;
+  - manifiesto que se enciende frase por frase.
+- Escena estilo Apple también en Taekwondo ("Tae. El pie. Kwon. El puño. Do. El camino.") y Hapkido ("Hap. Unión. Ki. Energía. Do. Camino."), con sello en Hangul y punto de enfoque para no cortar caras.
+- Movimiento con significado:
+  - el sello de las páginas internas se estampa al cargar;
+  - las cifras de la portada cuentan desde 0 (solo datos reales);
+  - el cinturón se amarra con el scroll;
+  - el encabezado se aparta al bajar y vuelve al subir (MASTER #78).
+- `docs/design/INVENTARIO_DISENO.md`: todos los recursos de diseño de la investigación, con su estado.
+- Pruebas nuevas para el saludo (una vez por sesión, sin bloquear clics y sin movimiento reducido) y para las líneas de tiempo de la escena y el manifiesto.
+
+### Corregido
+- Lector de pantalla: en Taekwondo, los botones "Pide información de este grupo" y los enlaces "Pregúntanos por WhatsApp" se oían iguales fuera de contexto. Ahora llevan el grupo o el dato en texto oculto (por ejemplo, "…: niños").
+- Astro borraba el espacio entre un texto y un enlace separados por un salto de línea. El formulario decía "según supolítica de tratamiento de datos" y `/hapkido/` decía "por aquí.Ver defensa personal". Ahora una prueba revisa todas las plantillas.
+- Las animaciones ligadas al scroll no funcionaban: el minificador las convertía en una declaración que Chrome descarta. Hay una prueba que lo vigila.
+- El mosaico de Comunidad dejaba un hueco en escritorio porque una regla del celular anulaba la de escritorio.
+- El texto del saludo de entrada aparecía y se iba con un fundido, y durante esas décimas de segundo no cumplía el contraste AA. Ahora entra y sale con un recorte, así que siempre se ve con su contraste completo. Una prueba lo mide congelando la animación en varios instantes.
+
+### Retirado
+- Dos fotos de grupo, por decisión de la dirección del club.

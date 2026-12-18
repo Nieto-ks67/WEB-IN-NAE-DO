@@ -1,0 +1,38 @@
+{
+  "name": "web-club-in-nae-do",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Experiencia digital del Club IN NAE DO — Camino de la perseverancia. Taekwondo y Hapkido en Bogotá.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "playwright test",
+    "test:ci": "playwright test --trace off",
+    "test:visual": "docker run --rm --ipc=host -e PW_IMAGEN_OFICIAL=1 -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.63.0-noble npx playwright test tests/visual.spec.ts --trace off",
+    "test:visual:actualizar": "npm run test:visual -- --update-snapshots=all"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/big-shoulders-display": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "@fontsource-variable/schibsted-grotesk": "5.3.0",
+    "@playwright/test": "1.63.0",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@axe-core/playwright": {
+      "playwright-core": "1.63.0"
+    }
+  }
+}
